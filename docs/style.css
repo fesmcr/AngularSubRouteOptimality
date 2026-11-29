@@ -1,0 +1,53 @@
+/* The night palette of the explainer film */
+:root {
+  --midnight: #011E35; --deep: #072A43; --rail: #1C4566;
+  --cream: #FDE3B4; --coral: #FB7C5E; --mustard: #E8B04B;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--midnight); color: var(--cream); font: 500 15px/1.5 Manrope, system-ui, sans-serif; }
+a { color: var(--mustard); }
+main { display: flex; height: 100vh; }
+
+#map { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+#map svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#map svg.panning { cursor: grabbing; }
+.hint, .credit { position: absolute; margin: 0; padding: 4px 10px; border-radius: 6px; background: rgba(1, 30, 53, 0.75); font-size: 12px; opacity: 0.8; }
+.hint { left: 12px; top: 12px; }
+.credit { right: 12px; bottom: 10px; }
+
+#panel { order: -1; width: 380px; flex: none; overflow-y: auto; padding: 26px 26px 18px; background: var(--deep); scrollbar-width: thin; scrollbar-color: var(--rail) var(--deep); }   /* settings on the left */
+h1, h2, h3 { font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: 0.05em; margin: 0; }
+h1 { font-size: 38px; line-height: 1; }
+h2 { font-size: 26px; margin-top: 28px; }
+h3 { font-size: 20px; margin-top: 18px; opacity: 0.85; }
+.lead { margin: 6px 0 0; opacity: 0.75; }
+.note { margin: 6px 0; font-size: 13px; opacity: 0.7; }
+.status { min-height: 1.5em; margin: 6px 0 0; font-size: 13px; color: var(--mustard); }
+
+.slider { display: grid; grid-template-columns: 1fr auto; align-items: baseline; margin-top: 10px; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 22px; letter-spacing: 0.05em; }
+.slider output { font-size: 26px; }
+.slider input { grid-column: 1 / -1; width: 100%; accent-color: var(--cream); }
+.slider.length output { color: var(--mustard); }
+.slider.length input { accent-color: var(--mustard); }
+
+.trip { display: flex; gap: 28px; margin-top: 8px; }
+.trip b, .big b { display: block; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 44px; line-height: 1; color: var(--coral); }
+.trip small, .big small { font-size: 12px; opacity: 0.7; }
+
+button { margin-top: 10px; padding: 9px 16px; border: 0; border-radius: 7px; background: var(--cream); color: var(--midnight); font: 700 14px Manrope, system-ui, sans-serif; cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: default; }
+
+.big { margin: 14px 0 4px; }
+.big b { font-size: 64px; color: var(--mustard); }
+.kinds { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.kinds b { font-size: 15px; }
+ol { margin: 6px 0 0; padding-left: 22px; font-size: 14px; font-variant-numeric: tabular-nums; }
+ol li { padding: 2px 6px; border-radius: 5px; cursor: pointer; }
+ol li:hover, ol li.chosen { background: var(--rail); }
+footer { margin-top: 30px; font-size: 13px; opacity: 0.8; }
+
+@media (max-width: 800px) {
+  main { flex-direction: column; height: auto; }
+  #map { height: 75vh; flex: none; }
+  #panel { order: 0; width: auto; }   /* on a phone the map comes first */
+}

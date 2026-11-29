@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this software as below."
+title: "Angular Sub-Route Optimality"
+type: software
+authors:
+  - name: "fesmcr"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/fesmcr/AngularSubRouteOptimality"
+url: "https://fesmcr.github.io/AngularSubRouteOptimality/"
+abstract: >-
+  With angular route cost, a part of a shortest route is not always a shortest route itself.
+  A small write-up of this observation with code. It looks at routes found on the edge-based (pseudo-dual) graph,
+  and at pairs of nodes where shortest routes take several different ways between them, depending on the directed edges
+  by which a route enters and leaves the pair. In a city street network, these ways are sorted into bubbles, superbubbles and chains.
+  All shortest routes are stored as a node-to-node table plus exception rows by incoming directed edge.
+keywords:
+  - shortest paths
+  - angular analysis
+  - space syntax
+  - turn costs
+  - edge-based graph

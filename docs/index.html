@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular Sub-Route Optimality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="map">
+    <svg id="svg" aria-label="Night map of a city street network with the route between two marks"></svg>
+    <p class="hint">Drag the two marks · wheel to zoom · drag the map to move it</p>
+    <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>
+  </section>
+
+  <aside id="panel">
+    <h1>Angular sub-route optimality</h1>
+    <p class="lead">A city street network, 2.5 km around its centre · <span id="size"></span></p>
+
+    <h2>Route cost</h2>
+    <label class="slider"><span>Angles</span><output id="angleValue"></output>
+      <input id="angle" type="range" min="0" max="1" step="0.1" value="1"></label>
+    <label class="slider length"><span>Length</span><output id="lengthValue"></output>
+      <input id="length" type="range" min="0" max="1" step="0.1" value="0"></label>
+    <p class="note">Each scaled to its largest value: an angle ÷ 180°, a length ÷ the longest segment.</p>
+    <p class="status" id="pathsStatus"></p>
+
+    <h2>Trip</h2>
+    <div class="trip">
+      <div><b id="tripKm">–</b><small>km</small></div>
+      <div><b id="tripTurns">–</b><small>degrees of turning</small></div>
+    </div>
+
+    <h2>Pairs and bubbles</h2>
+    <p class="note">Pairs of nodes between which shortest routes take different ways, depending on where the trip starts and ends.</p>
+    <button id="findPairs">Find pairs and bubbles</button>
+    <p class="status" id="pairsStatus"></p>
+    <div id="pairsResult" hidden>
+      <p class="big"><b id="pairsTotal"></b><small id="pairsShare"></small></p>
+      <ul class="kinds">
+        <li><b id="bubbles"></b> bubbles</li>
+        <li><b id="superbubbles"></b> superbubbles</li>
+        <li><b id="chains"></b> chains</li>
+      </ul>
+      <h3>Most different ways</h3>
+      <ol id="mostSubPaths"></ol>
+      <h3>Most bubbles in a row</h3>
+      <ol id="longestChains"></ol>
+    </div>
+
+    <footer>
+      <a href="https://github.com/fesmcr/AngularSubRouteOptimality">Code on GitHub</a> · <a href="https://youtu.be/6bN50lGBJ-o">Video</a>
+    </footer>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
